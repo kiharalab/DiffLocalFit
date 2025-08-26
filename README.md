@@ -11,6 +11,24 @@ DMcloud is a macromolecular structure modeling tool using point cloud matching w
 
 ## Installation
 
+### Clone the Repository
+
+First, clone the DMCloud repository:
+
+```bash
+git clone https://github.com/kiharalab/DMCloud.git
+cd DMCloud
+```
+
+### Download Model Weights
+
+Download the pre-trained diffusion model weights:
+
+```bash
+mkdir -p best_model
+wget -O best_model/diffusion_best.pth.tar https://github.com/kiharalab/DMCloud/releases/download/weights/diffusion_best.pth.tar
+```
+
 ### Prerequisites
 
 First, install a conda package manager if you don't have one:
