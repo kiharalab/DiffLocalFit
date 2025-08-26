@@ -1,0 +1,26 @@
+name: dmcloud
+channels:
+  - pytorch
+  - nvidia
+  - conda-forge
+  - bioconda
+  # - defaults
+dependencies:
+  - python>=3.8,<3.12
+  - numpy>=1.21.0,<2.0.0
+  - scipy
+  - scikit-learn
+  - open3d>=0.15.0
+  - biopython
+  - mrcfile
+  - numba
+  - pip
+  - pytorch
+  - pytorch-cuda=11.8
+
+  # pip dependencies
+  - pip:
+    - ortools
+    - pulp
+    - numba_progress
+    - progress
