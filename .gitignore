@@ -217,4 +217,7 @@ __marimo__/
 
 # conda
 conda_env/
+
+# other
 results/
+best_model/diffusion_best.pth.tar
