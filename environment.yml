@@ -1,4 +1,4 @@
-name: dmcloud
+name: difflocalfit
 channels:
   - pytorch
   - nvidia

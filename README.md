@@ -7,7 +7,7 @@
 [![Dependencies](https://img.shields.io/badge/dependencies-tested-brightgreen.svg)](https://github.com/kiharalab/DiffLocalFit)
 
 
-> **Name change:** DiffLocalFit was originally released as **DMCloud** (DMcloud). The project and its GitHub repository have been renamed from `kiharalab/DMCloud` to [`kiharalab/DiffLocalFit`](https://github.com/kiharalab/DiffLocalFit); old DMCloud links redirect here. Some file and environment names (e.g. `DMcloud.py` and the `dmcloud` conda environment) still use the original name.
+> **Name change:** DiffLocalFit was originally released as **DMCloud** (DMcloud). The project and its GitHub repository have been renamed from `kiharalab/DMCloud` to [`kiharalab/DiffLocalFit`](https://github.com/kiharalab/DiffLocalFit); old DMCloud links redirect here. The main script (formerly `DMcloud.py`) is now `DiffLocalFit.py`, and the conda environment (formerly `dmcloud`) is now `difflocalfit`.
 
 DiffLocalFit is a macromolecular structure modeling tool using point cloud matching with diffusion model for cryo-EM maps at 3-15A resolution
 
@@ -43,13 +43,13 @@ First, install a conda package manager if you don't have one:
 Using conda:
 ```bash
 conda env create -f environment.yml
-conda activate dmcloud
+conda activate difflocalfit
 ```
 
 Or using mamba (faster alternative):
 ```bash
 mamba env create -f environment.yml
-mamba activate dmcloud
+mamba activate difflocalfit
 ```
 
 > **Note**: If you installed Miniforge, `mamba` is included by default. For Miniconda users, install mamba with: `conda install mamba -n base -c conda-forge`
@@ -57,7 +57,7 @@ mamba activate dmcloud
 ## Usage
 
 ```bash
-python DMcloud.py --Source <protein_structures> --Target <ldp_points_or_map_file> --OutPath <output_directory> [options]
+python DiffLocalFit.py --Source <protein_structures> --Target <ldp_points_or_map_file> --OutPath <output_directory> [options]
 ```
 
 ### Examples
@@ -66,13 +66,13 @@ python DMcloud.py --Source <protein_structures> --Target <ldp_points_or_map_file
 ```bash
 # Fit AlphaFold2 model to cryo-EM map using automatic diffusion to generate LDP points
 # Uses default config file (config/diffusion.json)
-python DMcloud.py --Source example/af2_model.pdb --Target example/1461_complex.mrc --OutPath ./results/ --contour 0.52
+python DiffLocalFit.py --Source example/af2_model.pdb --Target example/1461_complex.mrc --OutPath ./results/ --contour 0.52
 ```
 
 #### Example 2: Scoring Mode for Existing Models
 ```bash
 # Score existing fitted models without running fitting
-python DMcloud.py --Source fitted_model.pdb --Target example/1461_complex.mrc --OutPath ./scoring_results/ --ScoreMode True --ScoreWindow 3
+python DiffLocalFit.py --Source fitted_model.pdb --Target example/1461_complex.mrc --OutPath ./scoring_results/ --ScoreMode True --ScoreWindow 3
 ```
 
 <details>
@@ -124,7 +124,7 @@ python DMcloud.py --Source fitted_model.pdb --Target example/1461_complex.mrc --
 
 ### Important Notes
 
-- **Config File Path Resolution**: When using MRC/MAP files as targets, DiffLocalFit automatically uses `config/diffusion.json` as the default configuration. The config path is resolved relative to the `DMcloud.py` script location, so the tool works correctly when called from any directory.
+- **Config File Path Resolution**: When using MRC/MAP files as targets, DiffLocalFit automatically uses `config/diffusion.json` as the default configuration. The config path is resolved relative to the `DiffLocalFit.py` script location, so the tool works correctly when called from any directory.
 - **Cross-Directory Usage**: You can run DiffLocalFit from any directory, and it will automatically find the default config file relative to its installation location.
 
 ## License

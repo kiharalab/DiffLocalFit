@@ -112,7 +112,7 @@ def main():
         if not os.path.exists(config_path):
             print(f"Error: Diffusion config file not found: {config_path}")
             if args.diffusion_config is None:
-                print(f"Default config is expected at: config/diffusion.json (relative to DMcloud.py)")
+                print(f"Default config is expected at: config/diffusion.json (relative to DiffLocalFit.py)")
             else:
                 print(f"Make sure the config file exists at the specified path.")
             return
