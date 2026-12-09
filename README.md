@@ -1,23 +1,25 @@
-# DMCloud 
+# DiffLocalFit (formerly DMCloud)
 
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
 [![Python](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/downloads/)
-[![Platform](https://img.shields.io/badge/platform-Linux%20%7C%20macOS-green.svg)](https://github.com/kiharalab/DMCloud)
+[![Platform](https://img.shields.io/badge/platform-Linux%20%7C%20macOS-green.svg)](https://github.com/kiharalab/DiffLocalFit)
 [![Conda](https://img.shields.io/badge/conda-environment-green.svg)](https://conda.io/)
-[![Dependencies](https://img.shields.io/badge/dependencies-tested-brightgreen.svg)](https://github.com/kiharalab/DMCloud)
+[![Dependencies](https://img.shields.io/badge/dependencies-tested-brightgreen.svg)](https://github.com/kiharalab/DiffLocalFit)
 
 
-DMcloud is a macromolecular structure modeling tool using point cloud matching with diffusion model for cryo-EM maps at 3-15A resolution
+> **Name change:** DiffLocalFit was originally released as **DMCloud** (DMcloud). The project and its GitHub repository have been renamed from `kiharalab/DMCloud` to [`kiharalab/DiffLocalFit`](https://github.com/kiharalab/DiffLocalFit); old DMCloud links redirect here. Some file and environment names (e.g. `DMcloud.py` and the `dmcloud` conda environment) still use the original name.
+
+DiffLocalFit is a macromolecular structure modeling tool using point cloud matching with diffusion model for cryo-EM maps at 3-15A resolution
 
 ## Installation
 
 ### Clone the Repository
 
-First, clone the DMCloud repository:
+First, clone the DiffLocalFit repository:
 
 ```bash
-git clone https://github.com/kiharalab/DMCloud.git
-cd DMCloud
+git clone https://github.com/kiharalab/DiffLocalFit.git
+cd DiffLocalFit
 ```
 
 ### Download Model Weights
@@ -26,7 +28,7 @@ Download the pre-trained diffusion model weights:
 
 ```bash
 mkdir -p best_model
-wget -O best_model/diffusion_best.pth.tar https://github.com/kiharalab/DMCloud/releases/download/weights/diffusion_best.pth.tar
+wget -O best_model/diffusion_best.pth.tar https://github.com/kiharalab/DiffLocalFit/releases/download/weights/diffusion_best.pth.tar
 ```
 
 ### Prerequisites
@@ -122,8 +124,8 @@ python DMcloud.py --Source fitted_model.pdb --Target example/1461_complex.mrc --
 
 ### Important Notes
 
-- **Config File Path Resolution**: When using MRC/MAP files as targets, DMcloud automatically uses `config/diffusion.json` as the default configuration. The config path is resolved relative to the `DMcloud.py` script location, so the tool works correctly when called from any directory.
-- **Cross-Directory Usage**: You can run DMcloud from any directory, and it will automatically find the default config file relative to its installation location.
+- **Config File Path Resolution**: When using MRC/MAP files as targets, DiffLocalFit automatically uses `config/diffusion.json` as the default configuration. The config path is resolved relative to the `DMcloud.py` script location, so the tool works correctly when called from any directory.
+- **Cross-Directory Usage**: You can run DiffLocalFit from any directory, and it will automatically find the default config file relative to its installation location.
 
 ## License
 
